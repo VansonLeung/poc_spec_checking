@@ -1,0 +1,362 @@
+openapi: 3.0.3
+info:
+  title: Specification Compliance Checker API
+  description: API for checking document compliance against textual requirements using AI analysis
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: support@spec-checker.local
+
+servers:
+  - url: http://localhost:3000/api/v1
+    description: Development server
+  - url: https://api.spec-checker.com/v1
+    description: Production server
+
+security:
+  - ApiKeyAuth: []
+
+paths:
+  /health:
+    get:
+      summary: Health check endpoint
+      description: Check if the API service is running and healthy
+      operationId: getHealth
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '503':
+          description: Service is unhealthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /compliance/check:
+    post:
+      summary: Check document compliance against requirements
+      description: Analyze a document against an array of requirements and return compliance results
+      operationId: checkCompliance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ComplianceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ComplianceRequestMultipart'
+      responses:
+        '200':
+          description: Compliance check completed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComplianceResponse'
+        '400':
+          description: Invalid request parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized - Invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /compliance/check-single:
+    post:
+      summary: Check document against single requirement
+      description: Analyze a document against one requirement specification
+      operationId: checkComplianceSingle
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SingleComplianceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SingleComplianceRequestMultipart'
+      responses:
+        '200':
+          description: Compliance check completed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SingleComplianceResponse'
+        '400':
+          description: Invalid request parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized - Invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    ComplianceRequest:
+      type: object
+      required:
+        - requirements
+        - document
+      properties:
+        requirements:
+          type: array
+          items:
+            $ref: '#/components/schemas/Requirement'
+          minItems: 1
+          maxItems: 50
+          description: Array of requirements to check against
+        document:
+          $ref: '#/components/schemas/DocumentInput'
+      description: Request to check multiple requirements against a document
+
+    SingleComplianceRequest:
+      type: object
+      required:
+        - requirement
+        - document
+      properties:
+        requirement:
+          $ref: '#/components/schemas/Requirement'
+        document:
+          $ref: '#/components/schemas/DocumentInput'
+      description: Request to check single requirement against a document
+
+    ComplianceRequestMultipart:
+      type: object
+      required:
+        - requirements
+        - document
+      properties:
+        requirements:
+          type: string
+          description: JSON string containing array of requirements
+        document:
+          type: string
+          format: binary
+          description: Document file (PDF, DOCX, TXT)
+      description: Multipart form request for file uploads
+
+    SingleComplianceRequestMultipart:
+      type: object
+      required:
+        - requirement
+        - document
+      properties:
+        requirement:
+          type: string
+          description: JSON string containing single requirement
+        document:
+          type: string
+          format: binary
+          description: Document file (PDF, DOCX, TXT)
+      description: Multipart form request for single requirement check
+
+    Requirement:
+      type: object
+      required:
+        - text
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Optional unique identifier for the requirement
+        text:
+          type: string
+          minLength: 1
+          maxLength: 10000
+          description: The requirement specification text
+        priority:
+          type: string
+          enum: [P1, P2, P3]
+          description: Optional priority level
+      description: A requirement specification to check against
+
+    DocumentInput:
+      type: object
+      required:
+        - content
+      properties:
+        filename:
+          type: string
+          description: Optional original filename
+        content:
+          type: string
+          minLength: 1
+          maxLength: 1000000
+          description: Text content of the document
+        format:
+          type: string
+          enum: [txt, pdf, docx, json]
+          description: Document format (auto-detected if not provided)
+      description: Document to analyze for compliance
+
+    ComplianceResponse:
+      type: object
+      required:
+        - results
+        - summary
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComplianceResult'
+          description: Individual compliance results for each requirement
+        summary:
+          $ref: '#/components/schemas/ComplianceSummary'
+        processingTime:
+          type: number
+          description: Total processing time in milliseconds
+      description: Response containing compliance check results
+
+    SingleComplianceResponse:
+      type: object
+      required:
+        - result
+      properties:
+        result:
+          $ref: '#/components/schemas/ComplianceResult'
+        processingTime:
+          type: number
+          description: Processing time in milliseconds
+      description: Response for single requirement compliance check
+
+    ComplianceResult:
+      type: object
+      required:
+        - requirementId
+        - compliant
+        - confidenceScore
+        - explanation
+      properties:
+        requirementId:
+          type: string
+          description: ID of the requirement that was checked
+        compliant:
+          type: boolean
+          description: Whether the document complies with the requirement
+        confidenceScore:
+          type: number
+          minimum: 70
+          maximum: 100
+          description: AI confidence in the assessment (70-100)
+        explanation:
+          type: string
+          minLength: 1
+          maxLength: 5000
+          description: Detailed explanation of the compliance assessment
+        chunksProcessed:
+          type: number
+          minimum: 1
+          description: Number of text chunks analyzed
+      description: Result of checking one requirement against a document
+
+    ComplianceSummary:
+      type: object
+      required:
+        - totalRequirements
+        - compliantCount
+        - averageConfidence
+      properties:
+        totalRequirements:
+          type: number
+          description: Total number of requirements checked
+        compliantCount:
+          type: number
+          description: Number of requirements that passed
+        nonCompliantCount:
+          type: number
+          description: Number of requirements that failed
+        averageConfidence:
+          type: number
+          minimum: 70
+          maximum: 100
+          description: Average confidence score across all results
+      description: Summary statistics for batch compliance checking
+
+    HealthResponse:
+      type: object
+      required:
+        - status
+        - timestamp
+      properties:
+        status:
+          type: string
+          enum: [healthy, unhealthy]
+          description: Service health status
+        timestamp:
+          type: string
+          format: date-time
+          description: Current server timestamp
+        version:
+          type: string
+          description: API version
+        uptime:
+          type: number
+          description: Service uptime in seconds
+      description: Health check response
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: Error type/code
+        message:
+          type: string
+          description: Human-readable error message
+        details:
+          type: object
+          description: Additional error details
+        timestamp:
+          type: string
+          format: date-time
+          description: Error timestamp
+      description: Standard error response format
+
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API key for authentication

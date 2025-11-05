@@ -22,10 +22,12 @@ You **MUST** consider the user input before proceeding (if not empty).
 3. **Execute task generation workflow**:
    - Load plan.md and extract tech stack, libraries, project structure
    - Load spec.md and extract user stories with their priorities (P1, P2, P3, etc.)
+   - Load constitution principles for task validation
    - If data-model.md exists: Extract entities and map to user stories
    - If contracts/ exists: Map endpoints to user stories
    - If research.md exists: Extract decisions for setup tasks
    - Generate tasks organized by user story (see Task Generation Rules below)
+   - Include constitution-mandated tasks (testing, modularization, observability)
    - Generate dependency graph showing user story completion order
    - Create parallel execution examples per user story
    - Validate task completeness (each user story has all needed tasks, independently testable)
@@ -98,10 +100,10 @@ Every task MUST strictly follow this format:
 1. **From User Stories (spec.md)** - PRIMARY ORGANIZATION:
    - Each user story (P1, P2, P3...) gets its own phase
    - Map all related components to their story:
-     - Models needed for that story
-     - Services needed for that story
-     - Endpoints/UI needed for that story
-     - If tests requested: Tests specific to that story
+     - Models needed for that story (ensure modular design per constitution)
+     - Services needed for that story (with callback interfaces per constitution)
+     - Endpoints/UI needed for that story (ensuring UX consistency per constitution)
+     - If tests requested: Tests specific to that story (TDD per constitution)
    - Mark story dependencies (most stories should be independent)
 
 2. **From Contracts**:

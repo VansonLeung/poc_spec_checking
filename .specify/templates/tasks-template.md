@@ -48,9 +48,17 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+**Note**: Examples below assume Node.js/Express + Vite/React stack (constitution default). Adjust based on actual tech stack from plan.md.
+
+- [ ] T001 Create project structure per implementation plan (backend/ and frontend/ directories)
+- [ ] T002 Initialize backend Node.js project with Express.js and core dependencies (package.json, .gitignore)
+- [ ] T003 [P] Initialize frontend Vite project with React and shadcn/ui
+- [ ] T004 [P] Configure ESLint and Prettier for both backend and frontend (constitution principle II)
+- [ ] T005 [P] Setup test frameworks: Jest/Vitest for unit tests, Supertest for API tests, React Testing Library for UI (constitution principle III)
+- [ ] T006 [P] Configure structured logging framework: Winston/Pino for backend (constitution principle V)
+- [ ] T007 Document module boundaries and communication patterns in README or docs/ (constitution principle I)
+- [ ] T008 [P] Setup environment configuration (.env files, never commit secrets)
+- [ ] T009 [P] Configure build scripts and development servers
 
 ---
 
@@ -62,12 +70,16 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T010 Setup Express.js server with basic middleware (body-parser, cors, helmet)
+- [ ] T011 [P] Implement error handling middleware in backend/src/middleware/errorHandler.js
+- [ ] T012 [P] Implement request logging middleware in backend/src/middleware/logger.js
+- [ ] T013 [P] Setup database connection and ORM/query builder if needed
+- [ ] T014 Create API client service layer in frontend/src/services/api.js (no direct fetch in components)
+- [ ] T015 [P] Setup React Router and basic route structure
+- [ ] T016 [P] Configure shadcn/ui theme and base components
+- [ ] T017 [P] Implement authentication middleware if required (backend/src/middleware/auth.js)
+- [ ] T018 Create base error boundary component for React error handling
+- [ ] T019 Setup environment-specific configuration management
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -83,17 +95,28 @@ Examples of foundational tasks (adjust based on your project):
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T020 [P] [US1] Contract test for [endpoint] in backend/tests/contract/test_[name].test.js
+- [ ] T021 [P] [US1] Integration test for [API workflow] in backend/tests/integration/test_[name].test.js
+- [ ] T022 [P] [US1] Component test for [Component] in frontend/tests/unit/[Component].test.jsx
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+**Backend Tasks**:
+- [ ] T023 [P] [US1] Create [Entity] model in backend/src/models/[entity].js
+- [ ] T024 [US1] Implement [Service] with business logic in backend/src/services/[service].js (use callbacks for inter-service communication)
+- [ ] T025 [US1] Create Express route handler in backend/src/routes/[route].js
+- [ ] T026 [US1] Add validation middleware for [route] in backend/src/middleware/validation/[validator].js
+
+**Frontend Tasks**:
+- [ ] T027 [P] [US1] Create [Component] using shadcn/ui in frontend/src/components/[Component].jsx
+- [ ] T028 [P] [US1] Create custom hook [useFeature] if needed in frontend/src/hooks/useFeature.js
+- [ ] T029 [US1] Implement API service method in frontend/src/services/[feature]Service.js (wrap API calls)
+- [ ] T030 [US1] Create page component connecting hooks and components in frontend/src/pages/[Page].jsx
+- [ ] T031 [US1] Add error handling and loading states (UX consistency per constitution)
+
+**Integration**:
+- [ ] T032 [US1] Wire up frontend to backend API endpoints
+- [ ] T033 [US1] Add structured logging for key operations (observability per constitution)
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -151,10 +174,13 @@ Examples of foundational tasks (adjust based on your project):
 **Purpose**: Improvements that affect multiple user stories
 
 - [ ] TXXX [P] Documentation updates in docs/
-- [ ] TXXX Code cleanup and refactoring
-- [ ] TXXX Performance optimization across all stories
+- [ ] TXXX Code cleanup and refactoring (constitution principle II: readability)
+- [ ] TXXX Performance optimization across all stories (constitution principle V)
 - [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
 - [ ] TXXX Security hardening
+- [ ] TXXX Verify modular architecture and separation of concerns (constitution principle I)
+- [ ] TXXX Validate UX consistency across all features (constitution principle IV)
+- [ ] TXXX Review and optimize callback/event patterns (constitution principle I)
 - [ ] TXXX Run quickstart.md validation
 
 ---

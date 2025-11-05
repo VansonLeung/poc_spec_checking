@@ -41,10 +41,31 @@
 <!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### Amendment Process
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+This constitution supersedes all other development practices and guidelines.
+
+**To amend this constitution:**
+1. Propose change with rationale and impact analysis
+2. Update affected templates and documentation
+3. Increment version according to semantic versioning:
+   - **MAJOR**: Breaking changes to principles (e.g., removing a MUST requirement)
+   - **MINOR**: New principles or significant additions
+   - **PATCH**: Clarifications, wording improvements, non-semantic fixes
+4. Update LAST_AMENDED_DATE to date of ratification
+
+### Compliance & Enforcement
+
+- All pull requests MUST verify compliance with applicable principles
+- Violations of NON-NEGOTIABLE principles MUST be justified with explicit approval or rejected
+- Complexity that violates simplicity principles MUST be documented with rationale in plan.md
+- Regular constitution reviews SHOULD occur quarterly to assess effectiveness
+
+### Living Documentation
+
+- Templates in `.specify/templates/` MUST align with constitution principles
+- Command prompts in `.github/prompts/` MUST reference constitution for consistency checks
+- Agent-specific guidance files MUST be kept in sync with constitutional requirements
+
+**Version**: 1.1.0 | **Ratified**: 2025-01-05 | **Last Amended**: 2025-01-05

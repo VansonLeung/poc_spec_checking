@@ -111,10 +111,16 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 7. Implementation execution rules:
    - **Setup first**: Initialize project structure, dependencies, configuration
-   - **Tests before code**: If you need to write tests for contracts, entities, and integration scenarios
-   - **Core development**: Implement models, services, CLI commands, endpoints
-   - **Integration work**: Database connections, middleware, logging, external services
+   - **Tests before code**: If you need to write tests for contracts, entities, and integration scenarios (TDD per constitution)
+   - **Core development**: Implement models, services, CLI commands, endpoints (following modular architecture per constitution)
+   - **Integration work**: Database connections, middleware, logging, external services (using callbacks/DI per constitution)
    - **Polish and validation**: Unit tests, performance optimization, documentation
+   - **Constitution compliance**: Each task must follow principles in constitution.md:
+     - Principle I: Modular architecture with callbacks for inter-module communication
+     - Principle II: Code quality and readability (clear naming, <50 lines per function, <3 nesting levels)
+     - Principle III: TDD approach (tests before implementation)
+     - Principle IV: UX consistency (actionable errors, consistent patterns)
+     - Principle V: Performance budgets and structured logging
 
 8. Progress tracking and error handling:
    - Report progress after each completed task

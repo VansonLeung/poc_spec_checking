@@ -68,12 +68,14 @@
 ### Edge Cases
 
 <!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right edge cases.
+  ACTION REQUIRED: Define edge cases and error scenarios.
+  Consider constitution principle IV (UX Consistency) - errors must be actionable.
 -->
 
 - What happens when [boundary condition]?
 - How does system handle [error scenario]?
+- What error messages will users see? (Must be actionable per constitution)
+- How does system recover from failures?
 
 ## Requirements *(mandatory)*
 
@@ -105,11 +107,20 @@
 <!--
   ACTION REQUIRED: Define measurable success criteria.
   These must be technology-agnostic and measurable.
+  Consider constitution principles:
+  - Principle IV: UX consistency and user satisfaction
+  - Principle V: Performance budgets and observability
 -->
 
 ### Measurable Outcomes
 
 - **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
-- **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
+- **SC-002**: [Performance metric per constitution, e.g., "System handles 1000 concurrent users with <2s response time"]
 - **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
 - **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+
+### Performance Budgets *(required per constitution)*
+
+- **Response Time**: [Define budget, e.g., "<2s for synchronous operations, <200ms for UI interactions"]
+- **Throughput**: [Define capacity, e.g., "Handle 1000 requests/second at p95"]
+- **Resource Limits**: [Define bounds, e.g., "Memory usage <500MB, CPU <80%"]
